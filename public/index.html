@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Budget Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Travel Budget Planner</h1>
+      <p>Plan your trip expenses, compare cost categories, and view how much you can spend each day.</p>
+    </header>
+
+    <section class="budget-card">
+      <div class="field-grid">
+        <label>
+          Trip name
+          <input id="tripName" type="text" placeholder="e.g. Bali getaway" />
+        </label>
+        <label>
+          Total budget
+          <input id="totalBudget" type="number" min="0" step="1" placeholder="5000" />
+        </label>
+        <label>
+          Total days
+          <input id="tripDays" type="number" min="1" step="1" placeholder="7" />
+        </label>
+      </div>
+
+      <section class="expense-section">
+        <div class="custom-header">
+          <h2>Expense sections</h2>
+          <button id="addSectionBtn" class="secondary" type="button">Add Section</button>
+        </div>
+        <div id="expenseSections" class="custom-grid"></div>
+      </section>
+
+      <div class="action-row">
+        <button id="calculateBtn" class="primary" type="button">Calculate Budget</button>
+        <button id="resetBtn" class="secondary" type="button">Reset</button>
+      </div>
+
+      <div id="message" class="message hidden"></div>
+    </section>
+
+    <section class="results-panel hidden" id="resultsPanel">
+      <h2>Trip Budget Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>Total Expenses</span>
+          <strong id="totalExpenses">$0.00</strong>
+        </div>
+        <div class="summary-card">
+          <span>Remaining Budget</span>
+          <strong id="remainingBudget">$0.00</strong>
+        </div>
+        <div class="summary-card">
+          <span>Daily Remaining</span>
+          <strong id="dailyRemaining">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="breakdown-card">
+        <h3>Expense Breakdown</h3>
+        <ul id="breakdownList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
